@@ -92,7 +92,7 @@ You need Java 21 and Python 3.
 ./gradlew build
 ```
 
-This compiles the library, runs its unit tests and writes the jar to `neoforge-1.21.1/build/libs/`. Each release is built from the commit tagged with its version.
+This compiles the library, runs its unit tests and writes the jar to `neoforge-1.21.1/build/libs/`. Each release is built from the commit tagged with its version. Versions follow [Semantic Versioning](https://semver.org) from 1.0.0 on.
 
 A mod can use a checkout of this repository directly, from the `settings.gradle` of its 1.21.1 project:
 
