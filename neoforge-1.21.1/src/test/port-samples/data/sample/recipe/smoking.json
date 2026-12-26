@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smoking",
+  "category": "misc",
+  "ingredient": "minecraft:beef",
+  "result": {
+    "id": "minecraft:cooked_beef"
+  },
+  "experience": 0.7
+}

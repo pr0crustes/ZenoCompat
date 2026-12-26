@@ -1,0 +1,21 @@
+{
+  "structures": [
+    {
+      "structure": "sample:sample",
+      "weight": 1
+    },
+    {
+      "structure": "minecraft:village_plains",
+      "weight": 2
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 32,
+    "separation": 8,
+    "salt": 1234,
+    "spread_type": "triangular",
+    "frequency": 0.5,
+    "frequency_reduction_method": "default"
+  }
+}

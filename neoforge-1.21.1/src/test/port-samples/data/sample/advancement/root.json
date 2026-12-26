@@ -1,0 +1,83 @@
+{
+  "display": {
+    "icon": "minecraft:stone",
+    "title": {
+      "translate": "advancements.sample.root.title"
+    },
+    "description": {
+      "text": "Sample"
+    },
+    "background": "minecraft:block/stone",
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#minecraft:logs"
+          },
+          {
+            "items": [
+              "minecraft:stone",
+              "minecraft:iron_chain"
+            ]
+          }
+        ]
+      }
+    },
+    "kill": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": [
+                "minecraft:zombie",
+                "minecraft:husk"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "where": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "#minecraft:is_overworld",
+                "structures": [
+                  "minecraft:village_plains"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "dim": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "minecraft:the_nether"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has",
+      "kill",
+      "where",
+      "dim"
+    ]
+  ]
+}

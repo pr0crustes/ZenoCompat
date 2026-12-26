@@ -1,0 +1,9 @@
+{
+  "values": [
+    "minecraft:stone",
+    "minecraft:iron_chain",
+    "#minecraft:logs",
+    "sample:thing",
+    "#c:ingots"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "type": "sample:sample",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "sample:height_surface",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "sample:sample"
+    }
+  }
+}

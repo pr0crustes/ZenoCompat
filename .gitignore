@@ -1,0 +1,12 @@
+.gradle/
+build/
+run/
+out/
+.idea/
+*.iml
+__pycache__/
+
+# Working notes and local Claude Code files
+docs/
+.claude/
+CLAUDE.md

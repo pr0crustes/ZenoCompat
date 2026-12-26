@@ -1,0 +1,140 @@
+plugins {
+    id 'java-library'
+    id 'maven-publish'
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+
+version = mod_version
+group = mod_group_id
+
+repositories {
+    mavenCentral()
+    // GeckoLib 4 for 1.21.1: an optional dependency (zenocompat.geckolib), compile only.
+    maven {
+        url = "https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/"
+        content { includeGroup "software.bernie.geckolib" }
+    }
+}
+
+base {
+    archivesName = "${mod_id}-neoforge-${minecraft_version}"
+}
+
+// ATM10 runs Minecraft 1.21.1 on Java 21.
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+java.withSourcesJar()
+
+neoForge {
+    version = project.neo_version
+
+    runs {
+        // The library's own game tests on a headless server (no EULA, no window).
+        gameTestServer {
+            type = "gameTestServer"
+            gameDirectory = project.file('run/gametest')
+            systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
+        }
+        configureEach {
+            logLevel = org.slf4j.event.Level.INFO
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+
+    unitTest {
+        enable()
+        testedMod = mods."${mod_id}"
+    }
+}
+
+dependencies {
+    // Minecraft 26.1 ships JSpecify, 1.21.1 does not: mods ported from 26.1 compile against it.
+    api 'org.jspecify:jspecify:1.0.0'
+    // zenocompat.geckolib adapts GeckoLib 5's render-state renderers to GeckoLib 4; it is loaded only by mods that
+    // depend on GeckoLib themselves, so GeckoLib is not a runtime dependency of the library.
+    compileOnly "software.bernie.geckolib:geckolib-neoforge-${minecraft_version}:${geckolib_version}"
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+// The port tool's data pack converters, checked against the 1.21.1 codecs (zenocompat.port.DataConversionTest): the
+// 26.1 samples in src/test/port-samples, plus each resources directory given with
+// -Pport.data=<dir>[,<dir>...] (a mod's src/main/resources; directories that do not exist are skipped).
+var portSampleDirs = [file('src/test/port-samples')] +
+        (findProperty('port.data') ?: '').toString().split(',').findAll { !it.isBlank() }.collect { file(it.trim()) }
+var convertPortSamples = tasks.register('convertPortSamples') {
+    var tool = rootProject.file('tools/port')
+    var out = layout.buildDirectory.dir('port-samples').get().asFile
+    var python = (findProperty('python') ?: 'python').toString()
+    var execs = providers
+    inputs.dir(tool)
+    portSampleDirs.findAll { it.isDirectory() }.each { inputs.dir(it) }
+    outputs.dir(out)
+    doLast {
+        out.deleteDir()
+        portSampleDirs.eachWithIndex { dir, i ->
+            if (dir.isDirectory()) {
+                var run = execs.exec {
+                    commandLine python, '-I', new File(tool, 'port.py').absolutePath, 'convert',
+                            '--target', 'neoforge-1.21.1', '--src', dir.absolutePath,
+                            '--out', new File(out, i == 0 ? '0-samples' : "${i}-${dir.parentFile?.parentFile?.parentFile?.name ?: dir.name}").absolutePath
+                    ignoreExitValue = true
+                }
+                if (run.result.get().exitValue != 0) {
+                    throw new GradleException("port.py convert failed for ${dir}:\n" + run.standardError.asText.get())
+                }
+            }
+        }
+    }
+}
+tasks.named('test') {
+    dependsOn convertPortSamples
+    systemProperty 'zenocompat.portSamples', layout.buildDirectory.dir('port-samples').get().asFile.absolutePath
+    systemProperty 'zenocompat.portSamplesSource', file('src/test/port-samples').absolutePath
+}
+
+var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
+    var replaceProperties = [
+            minecraft_version      : minecraft_version,
+            minecraft_version_range: minecraft_version_range,
+            neo_version            : neo_version,
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_license            : mod_license,
+            mod_version            : mod_version,
+    ]
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from "src/main/templates"
+    into "build/generated/sources/modMetadata"
+}
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
+
+// The jars carry the license and the credits.
+tasks.withType(Jar).configureEach {
+    from(rootProject.file('LICENSE')) { rename { 'LICENSE_zenocompat' } }
+    from(rootProject.file('NOTICE')) { rename { 'NOTICE_zenocompat' } }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+// Mods that port to 1.21.1 depend on zenocompat:zenocompat-neoforge-1.21.1 (./gradlew publishToMavenLocal).
+publishing {
+    publications {
+        register('mavenJava', MavenPublication) {
+            artifactId = base.archivesName.get()
+            from components.java
+        }
+    }
+}

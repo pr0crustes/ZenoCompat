@@ -1,0 +1,31 @@
+{
+  "parent": "sample:root",
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_ingot",
+      "components": {
+        "minecraft:item_name": {
+          "text": "Ingot"
+        }
+      }
+    },
+    "title": {
+      "text": "Child"
+    },
+    "description": {
+      "text": "A child"
+    },
+    "frame": "goal",
+    "hidden": true
+  },
+  "criteria": {
+    "tick": {
+      "trigger": "minecraft:tick"
+    }
+  },
+  "requirements": [
+    [
+      "tick"
+    ]
+  ]
+}

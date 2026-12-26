@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "XX",
+    "X#",
+    " #"
+  ],
+  "key": {
+    "X": "#minecraft:planks",
+    "#": "minecraft:stick"
+  },
+  "result": {
+    "id": "minecraft:wooden_axe"
+  }
+}

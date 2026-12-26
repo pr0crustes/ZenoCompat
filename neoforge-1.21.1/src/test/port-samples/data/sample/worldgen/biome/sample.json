@@ -1,0 +1,81 @@
+{
+  "attributes": {
+    "minecraft:visual/sky_color": "#07080b",
+    "minecraft:visual/fog_color": "#221d1a",
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "minecraft:ash"
+        },
+        "probability": 0.03
+      },
+      {
+        "particle": {
+          "type": "minecraft:dust",
+          "color": 16711680,
+          "scale": 1.0
+        },
+        "probability": 0.01
+      }
+    ],
+    "minecraft:audio/ambient_sounds": {
+      "loop": "minecraft:ambient.cave",
+      "mood": {
+        "sound": "minecraft:ambient.cave",
+        "tick_delay": 6000,
+        "block_search_extent": 8,
+        "offset": 2.0
+      },
+      "additions": {
+        "sound": "minecraft:ambient.cave",
+        "tick_chance": 0.006
+      }
+    },
+    "minecraft:audio/background_music": {
+      "default": {
+        "sound": "minecraft:music.game",
+        "min_delay": 2400,
+        "max_delay": 9600
+      }
+    }
+  },
+  "carvers": [],
+  "downfall": 0.8,
+  "effects": {
+    "water_color": "#4d5a2e",
+    "grass_color": "#4d5a2e"
+  },
+  "features": [
+    [],
+    [],
+    [
+      "sample:ore_placed"
+    ],
+    [],
+    [],
+    [],
+    [
+      "minecraft:ore_iron_middle"
+    ],
+    [],
+    [],
+    [
+      "sample:tree_placed"
+    ],
+    []
+  ],
+  "has_precipitation": true,
+  "spawn_costs": {},
+  "spawners": {
+    "monster": [
+      {
+        "type": "minecraft:zombie",
+        "maxCount": 3,
+        "minCount": 1,
+        "weight": 25
+      }
+    ],
+    "creature": []
+  },
+  "temperature": 0.6
+}

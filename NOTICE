@@ -1,0 +1,44 @@
+ZenoCompat
+Copyright (c) 2026 ZenoCompat contributors
+
+ZenoCompat is free software: you can redistribute it and modify it under the terms of the GNU Lesser General Public
+License, version 2.1 only, as published by the Free Software Foundation. The full text is in the LICENSE file (in the
+jar: LICENSE_zenocompat). It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even
+the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+Work of others:
+
+- NeoForge (https://github.com/neoforged/NeoForge), copyright (c) NeoForged and contributors, LGPL-2.1-only. The
+  classes in zenocompat.transfer, and zenocompat.client.fluid.FluidTintSource,
+  zenocompat.client.network.ClientPacketDistributor and zenocompat.item.FluidStackTemplate, are based on NeoForge 26.1.2
+  and were changed for Minecraft 1.21.1. Each of these files says what it is based on.
+
+- GeckoLib (https://github.com/bernie-g/geckolib), MIT License, copyright (c) 2026 GeckoLib. The classes in
+  zenocompat.geckolib have the names and signatures of GeckoLib 5, implemented over GeckoLib 4. GeckoLib itself is not
+  included. Its license:
+
+    MIT License
+
+    Copyright (c) 2026 GeckoLib
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE.
+
+- Minecraft belongs to Mojang and Microsoft. Several classes repeat the names, signatures and constants of Minecraft
+  26.1 classes, so that code written for 26.1 compiles against them. No Minecraft file is included, and this license
+  gives no rights over Minecraft.

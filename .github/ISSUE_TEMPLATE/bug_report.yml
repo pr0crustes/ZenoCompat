@@ -1,0 +1,279 @@
+name: Bug report
+description: "Report a bug in ZenoCompat"
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting. Please write in English; a machine translation is fine. If a required question does not apply, say so in a few words.
+
+        This form is for the library itself. Problems with machines, items, creatures or the dimension belong in the **ZenoFactory** or **ZenoNightmareLand** repository, even on Minecraft 1.21.1.
+
+  - type: checkboxes
+    id: before
+    attributes:
+      label: "Before you report"
+      options:
+        - label: "I searched the existing issues, closed ones included, and this bug is not there."
+          required: true
+        - label: "This report is about one bug only."
+          required: true
+        - label: "I use the latest release of ZenoCompat, or the newest one my modpack allows."
+          required: true
+        - label: "I removed server addresses and other private data from the logs I attach."
+          required: true
+
+  - type: markdown
+    attributes:
+      value: |
+        ## The bug
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: "What kind of problem is it?"
+      options:
+        - "The game does not start"
+        - "Crash or freeze"
+        - "Items, fluids or energy do not move between mods"
+        - "Items, fluids or energy lost or duplicated"
+        - "Conflict with another mod"
+        - "Lag or low FPS"
+        - "Something else"
+    validations:
+      required: true
+
+  - type: textarea
+    id: what_happened
+    attributes:
+      label: "What happened?"
+      description: "What you saw. Copy any message exactly as the game shows it, and say where `zenocompat` appears in it."
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: "What should have happened?"
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Steps to reproduce"
+      description: "Every step, from a state that anyone can set up. If you cannot reproduce it, describe what you were doing just before it happened."
+      placeholder: |
+        1. Install ...
+        2. Start ...
+        3. ...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: frequency
+    attributes:
+      label: "How often does it happen?"
+      options:
+        - "Every time"
+        - "Sometimes"
+        - "It happened once"
+        - "I have not tried again"
+    validations:
+      required: true
+
+  - type: textarea
+    id: other_mods
+    attributes:
+      label: "Other mods involved"
+      description: "Name and version of each mod that takes part in the problem, for example the pipe or the storage next to the machine. Write \"none\" if there are none."
+    validations:
+      required: true
+
+  - type: markdown
+    attributes:
+      value: |
+        ## Versions
+
+        In the game, the mod list shows the version of each mod. The names of the files in the `mods` folder show it too.
+
+  - type: dropdown
+    id: minecraft
+    attributes:
+      label: "Minecraft version"
+      description: "ZenoCompat is only for this version. It is not needed on 26.1.2."
+      options:
+        - "1.21.1"
+    validations:
+      required: true
+
+  - type: input
+    id: neoforge
+    attributes:
+      label: "NeoForge version"
+      description: "The full number. It is on the title screen and in the first lines of the log."
+      placeholder: "21.1.268"
+    validations:
+      required: true
+
+  - type: input
+    id: mod_version
+    attributes:
+      label: "ZenoCompat version"
+      description: "The full number, not \"latest\"."
+      placeholder: "0.1.0"
+    validations:
+      required: true
+
+  - type: input
+    id: zenofactory
+    attributes:
+      label: "ZenoFactory version"
+      description: "The full number, or \"not installed\"."
+      placeholder: "0.2.55"
+    validations:
+      required: true
+
+  - type: input
+    id: zenonightmareland
+    attributes:
+      label: "ZenoNightmareLand version"
+      description: "The full number, or \"not installed\"."
+      placeholder: "0.1.0"
+    validations:
+      required: true
+
+  - type: markdown
+    attributes:
+      value: |
+        ## Modpack and game
+
+  - type: dropdown
+    id: pack
+    attributes:
+      label: "What are you playing?"
+      options:
+        - "All the Mods 10"
+        - "Another modpack"
+        - "My own set of mods"
+        - "Only this mod and the mods it requires"
+    validations:
+      required: true
+
+  - type: input
+    id: pack_version
+    attributes:
+      label: "Modpack name and version"
+      description: "The full version of the pack. Write \"no pack\" if you do not use one."
+      placeholder: "All the Mods 10, 8.8"
+    validations:
+      required: true
+
+  - type: textarea
+    id: pack_changes
+    attributes:
+      label: "What did you change in the modpack?"
+      description: "Mods added, removed or updated, resource packs, datapacks and scripts. Write \"nothing\" if it is unchanged. Without a pack, list your mods or attach the list."
+      placeholder: |
+        Added: ...
+        Removed: ...
+        Updated: ...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: without_others
+    attributes:
+      label: "Does it also happen with only this mod and the mods it requires?"
+      description: "Testing this is the fastest way to a fix."
+      options:
+        - "Yes"
+        - "No, only with other mods installed"
+        - "I have not tested it"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: environment
+    attributes:
+      label: "Where does it happen?"
+      options:
+        - "Singleplayer"
+        - "A world opened to LAN"
+        - "Dedicated server that I run"
+        - "Dedicated server that someone else runs"
+        - "Before a world loads"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: world
+    attributes:
+      label: "How old is the world?"
+      options:
+        - "Created with the ZenoCompat version above"
+        - "Created with an older ZenoCompat version"
+        - "Created before ZenoCompat was installed"
+        - "The bug is not in a world"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: graphics
+    attributes:
+      label: "Shaders or rendering mods"
+      options:
+        - "No shaders or rendering mods"
+        - "Rendering mods, no shaders"
+        - "Shaders turned on"
+        - "Shaders installed but turned off"
+        - "Not sure"
+    validations:
+      required: true
+
+  - type: textarea
+    id: config
+    attributes:
+      label: "Config changes"
+      description: "Changes in the config of the mods involved. Write \"nothing\" if you changed nothing. On a server, ask the person who runs it, or write \"unknown\"."
+      placeholder: "nothing"
+    validations:
+      required: true
+
+  - type: markdown
+    attributes:
+      value: |
+        ## Logs
+
+  - type: textarea
+    id: log
+    attributes:
+      label: "latest.log"
+      description: "Drag the file `logs/latest.log` into this box. Copy it before you start the game again, because each start replaces it. Attach the whole file, not a part or a picture of it. On a dedicated server, attach the server's log too. Do not attach your launcher's own log: it can contain your login token."
+    validations:
+      required: true
+
+  - type: textarea
+    id: crash
+    attributes:
+      label: "Crash report"
+      description: "Required if the game crashed: drag the newest file from the `crash-reports` folder into this box."
+    validations:
+      required: false
+
+  - type: textarea
+    id: media
+    attributes:
+      label: "Screenshots or video"
+      description: "A picture of the error screen, or of the blocks involved."
+    validations:
+      required: false
+
+  - type: textarea
+    id: more
+    attributes:
+      label: "Anything else?"
+      description: "For example, the last version where it worked, or other mods you suspect."
+    validations:
+      required: false

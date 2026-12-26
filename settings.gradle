@@ -1,0 +1,14 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+    }
+}
+
+plugins {
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+
+rootProject.name = 'zenocompat'
+
+// One project per target platform: the 26.1-shaped API implemented on that platform.
+include 'neoforge-1.21.1'
