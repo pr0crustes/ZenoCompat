@@ -19,7 +19,7 @@ body:
           required: true
         - label: "This report is about one bug only."
           required: true
-        - label: "I use the latest release of ZenoCompat, or the newest one my modpack allows."
+        - label: "I use the latest release of the mods that include ZenoCompat, or the newest one my modpack allows."
           required: true
         - label: "I removed server addresses and other private data from the logs I attach."
           required: true
@@ -121,7 +121,7 @@ body:
     id: mod_version
     attributes:
       label: "ZenoCompat version"
-      description: "The full number, not \"latest\"."
+      description: "It comes inside the mods that use it. The full number is in the game's mod list."
       placeholder: "0.1.0"
     validations:
       required: true
@@ -214,7 +214,7 @@ body:
       options:
         - "Created with the ZenoCompat version above"
         - "Created with an older ZenoCompat version"
-        - "Created before ZenoCompat was installed"
+        - "Created before any mod with ZenoCompat was installed"
         - "The bug is not in a world"
     validations:
       required: true

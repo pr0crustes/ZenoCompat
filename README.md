@@ -4,16 +4,11 @@ A compatibility library that lets mods written for Minecraft 26.1 run on Minecra
 
 **[Report a bug](../../issues/new?template=bug_report.yml)** · [Known bugs](../../issues) · [For developers](#for-developers) · [License](#license)
 
-<!-- Add the CurseForge link here once the page is public. -->
+## Do I need to install it?
 
-## Do I need it?
+No. The 1.21.1 versions of [ZenoFactory](../../../ZenoFactory) and [ZenoNightmareLand](../../../ZenoNightmareLand) carry it inside their own jars, and the game loads it from there. When both are installed, it loads only one copy, the newest. The 26.1.2 versions do not use it.
 
-| Minecraft | Needed? |
-|---|---|
-| 1.21.1, with NeoForge 21.1.268 or newer | Yes, if you use [ZenoFactory](../../../ZenoFactory) or [ZenoNightmareLand](../../../ZenoNightmareLand) |
-| 26.1.2 | No. Do not install it there |
-
-Install it on both the client and the server, next to the mods that use it.
+If you have a separate `zenocompat` jar in your `mods` folder from an older version, remove it once every mod that uses it is updated. The game prefers the separate jar, even when the one inside the mods is newer.
 
 ## Reporting a bug
 
@@ -29,7 +24,7 @@ Most problems belong to the mod where you see them, even on 1.21.1.
 
 If you are not sure, report it in the mod's repository. It can be moved.
 
-1. Update ZenoCompat and the mods that use it to their latest releases, or to the newest ones your modpack allows.
+1. Update the mods that use ZenoCompat to their latest releases, or to the newest ones your modpack allows.
 2. Search the [existing issues](../../issues?q=is%3Aissue), closed ones included. If your bug is there, add your details to that issue.
 3. Fill in the [bug report form](../../issues/new?template=bug_report.yml). It asks for versions, modpack, steps and the game log, because most bugs in modded Minecraft cannot be found without them.
 
@@ -45,7 +40,7 @@ ZenoCompat keeps one source, written for 26.1, and generates the 1.21.1 build fr
 
 | Part | Folder | What it does |
 |---|---|---|
-| Library | `neoforge-1.21.1/` | Implements the 26.1 API on 1.21.1. This is the jar players install |
+| Library | `neoforge-1.21.1/` | Implements the 26.1 API on 1.21.1. Mods include this jar in their own |
 | Port tool | `tools/port/` | Rewrites a mod's 26.1 code and data for 1.21.1. It runs only at build time |
 
 ### What the library covers
@@ -110,6 +105,12 @@ includeBuild('<path to ZenoCompat>') {
 ```
 
 Or run `./gradlew publishToMavenLocal` and depend on `zenocompat:zenocompat-neoforge-1.21.1`.
+
+To include the library in the mod's jar, as ZenoFactory does, declare it with ModDevGradle's `jarJar`:
+
+```groovy
+jarJar(implementation('zenocompat:zenocompat-neoforge-1.21.1:<version>'))
+```
 
 ### Checks
 
