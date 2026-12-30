@@ -14,7 +14,7 @@ Compatibility library: lets mods written for Minecraft 26.1 run on Minecraft ${m
 [[dependencies.${mod_id}]]
     modId="neoforge"
     type="required"
-    versionRange="[${neo_version},)"
+    versionRange="[${neo_min_version},)"
     ordering="NONE"
     side="BOTH"
 
